@@ -27,14 +27,7 @@ class MdcFilter(val tokenService: TokenService) : OncePerRequestFilter() {
                 if (tokenService.isUserLoggedInAsSaksbehandler()) {
                     MDC.put(NAV_IDENT, tokenService.determineLoggedInUserId())
                 }
-                if (tokenService.isUserLoggedInAsPerson()) {
-                    MDC.put(LOGGED_IN_PID, Masker.maskPid(tokenService.determineLoggedInUserId()))
-                }
             }
-            request.cookies?.firstOrNull { cookie -> cookie.name.equals("nav-obo") }?.let { cookie ->
-                MDC.put(OBO_PID, Masker.maskPid(cookie.value))
-            }
-
             filterChain.doFilter(request, response)
         } finally {
             MDC.clear()
