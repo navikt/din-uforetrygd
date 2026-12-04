@@ -1,15 +1,42 @@
-import { BodyShort, Button, Heading, List, VStack } from '@navikt/ds-react'
+import { BodyShort, Box, Button, Heading, Link, List, VStack } from '@navikt/ds-react'
 import { ListItem } from '@navikt/ds-react/List'
 import { isEnabled } from '@/utils/unleash'
 import { notFound } from 'next/navigation'
 import { leggTilPidHvisVeileder } from '@/utils/getUrl/getUrl'
 import { env } from '@/env'
+import type React from 'react'
+
+interface InfoBoksProps {
+  skalVise: boolean
+}
+
+export const InntektNesteÅrInfoBoks = ({ skalVise }: InfoBoksProps) => {
+  return (
+    skalVise && (
+      <Box background="accent-moderate" paddingBlock="space-32" paddingInline="space-24" borderRadius="12">
+        <VStack gap="space-8">
+          <Heading level="2" size="medium">
+            Nå bør du melde fra om inntekt til neste år
+          </Heading>
+          <BodyShort>
+            Har du hatt inntekt ved siden av uføretrygden i år, eller forventer du å ha inntekt neste år? Da bør du
+            melde fra til oss hva du forventer å tjene allerede nå, så blir utbetaling av uføretrygden riktig fra
+            januar.
+          </BodyShort>
+          <Link href="/uforetrygd/selvbetjening/inntekt-neste-ar">
+            Les mer om å melde fra om inntekt til neste år her.
+          </Link>
+        </VStack>
+      </Box>
+    )
+  )
+}
 
 interface Props {
   searchParams: Promise<{ pid?: string }>
 }
 
-const MeldeFraOmInntektNesteÅr = async ({searchParams}: Props) => {
+const MeldeFraOmInntektNesteÅr = async ({ searchParams }: Props) => {
   const skalVise = await isEnabled('din-uforetrygd.informasjon.inntekt-neste-ar')
   if (!skalVise) return notFound()
 
@@ -46,7 +73,13 @@ const MeldeFraOmInntektNesteÅr = async ({searchParams}: Props) => {
               Skal du ikke ha inntekt til neste år lenger? Da registrerer du 0 kroner som forventet inntekt.
             </ListItem>
           </List>
-          <Button as="a" href={leggTilPidHvisVeileder(env('LINK_INNTEKTSPLANLEGGER'), pid)} style={{marginTop: '12px', marginBottom: '12px'}}>Gå til inntektsplanleggeren</Button>
+          <Button
+            as="a"
+            href={leggTilPidHvisVeileder(env('LINK_INNTEKTSPLANLEGGER'), pid)}
+            style={{ marginTop: '12px', marginBottom: '12px' }}
+          >
+            Gå til inntektsplanleggeren
+          </Button>
         </section>
         <section>
           <Heading level="3" size="medium" spacing>

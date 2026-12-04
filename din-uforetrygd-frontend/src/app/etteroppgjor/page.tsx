@@ -1,7 +1,31 @@
-import { BodyShort, Button, Heading, Link, List, VStack } from '@navikt/ds-react'
+import { BodyShort, Box, Button, Heading, Link, List, VStack } from '@navikt/ds-react'
 import { ListItem } from '@navikt/ds-react/List'
 import { isEnabled } from '@/utils/unleash'
 import { notFound } from 'next/navigation'
+import type React from 'react'
+
+interface InfoBoksProps {
+  skalVise: boolean
+}
+
+export const EtteroppGjørInfoBoks = ({ skalVise }: InfoBoksProps) => {
+  return (
+    skalVise && (
+      <Box background="accent-moderate" paddingBlock="space-32" paddingInline="space-24" borderRadius="12">
+        <VStack gap="space-8">
+          <Heading level="2" size="medium">
+            Nå kommer etteroppgjøret
+          </Heading>
+          <BodyShort>
+            Har du inntekt i tillegg til uføretrygden, kan du få etteroppgjør. Vi sender ut etteroppgjør fra 20.
+            oktober. Hvis du får etteroppgjør, får du brev fra oss.{' '}
+          </BodyShort>
+          <Link href="/uforetrygd/selvbetjening/etteroppgjor">Du kan lese mer om etteroppgjøret her.</Link>
+        </VStack>
+      </Box>
+    )
+  )
+}
 
 const InformasjonOmEtteroppgjor = async () => {
   const skalVise = await isEnabled('din-uforetrygd.etteroppgjor-informasjon')

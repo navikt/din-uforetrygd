@@ -1,4 +1,4 @@
-import { Alert, BodyShort, Box, Heading, Link, VStack } from '@navikt/ds-react'
+import { Alert, Heading } from '@navikt/ds-react'
 import { TaskAnalytics } from '@/components/TaskAnalytics/TaskAnalytics'
 import { KanVaereAktueltForDeg } from '@/sections/KanVaereAktueltForDeg/KanVaereAktueltForDeg'
 import { MeldeFra } from '@/sections/MeldeFra/MeldeFra'
@@ -20,6 +20,9 @@ import { sjekkOmErVerge } from '@/api/sjekkOmErVerge'
 import { Vedtaksdetaljer } from '@/sections/DittVedtak/Vedtaksdetaljer'
 import { leggTilPidHvisVeileder } from '@/utils/getUrl/getUrl'
 import { MinIdDokumentModal } from '@/components/MidIdDokumentModal/MinIdDokumentModal'
+import { EtteroppGjørInfoBoks } from '@/app/etteroppgjor/page'
+import { InntektNesteÅrInfoBoks } from '@/app/inntekt-neste-ar/page'
+import { DesemberOmregningInfoBoks } from '@/app/desember-omregning/page'
 
 interface Props {
   searchParams: Promise<{ pid?: string }>
@@ -37,6 +40,7 @@ const Home: React.FC<Props> = async ({ searchParams }) => {
     uforegradIsEnabled,
     etteroppgjørInformasjonIsEnabled,
     inntektNesteÅrInformasjonIsEnabled,
+    desemberOmregningIsEnabled,
   ] = await Promise.all([
     initate(pid),
     hentHarMottattVarsel(),
@@ -45,6 +49,7 @@ const Home: React.FC<Props> = async ({ searchParams }) => {
     isEnabled('din-uforetrygd.statusUforegrad'),
     isEnabled('din-uforetrygd.etteroppgjor-informasjon'),
     isEnabled('din-uforetrygd.informasjon.inntekt-neste-ar'),
+    isEnabled('din-uforetrygd.informasjon.desember-omregning'),
   ])
 
   if (initiateResponse.backendError) {
@@ -74,38 +79,10 @@ const Home: React.FC<Props> = async ({ searchParams }) => {
         visningskriterier={visningskriterier}
       />
       <InntektSnarveier visningskriterier={visningskriterier} pid={pid} />
-      {inntektNesteÅrInformasjonIsEnabled && uforetrygdResponse.hasIverksattVedtak && (
-        <Box background="accent-moderate" paddingBlock="space-32" paddingInline="space-24" borderRadius="12">
-          <VStack gap="space-8">
-            <Heading level="2" size="medium">
-              Nå bør du melde fra om inntekt til neste år
-            </Heading>
-            <BodyShort>
-              Har du hatt inntekt ved siden av uføretrygden i år, eller forventer du å ha inntekt neste år? Da bør du
-              melde fra til oss hva du forventer å tjene allerede nå, så blir utbetaling av uføretrygden riktig fra
-              januar.
-            </BodyShort>
-            <Link href="/uforetrygd/selvbetjening/inntekt-neste-ar">
-              Les mer om å melde fra om inntekt til neste år her.
-            </Link>
-          </VStack>
-        </Box>
-      )}
-      {/* TODO: fjerne denne når skrudd av */}
-      {etteroppgjørInformasjonIsEnabled && uforetrygdResponse.hasIverksattVedtak && (
-        <Box background="accent-moderate" paddingBlock="space-32" paddingInline="space-24" borderRadius="12">
-          <VStack gap="space-8">
-            <Heading level="2" size="medium">
-              Nå kommer etteroppgjøret
-            </Heading>
-            <BodyShort>
-              Har du inntekt i tillegg til uføretrygden, kan du få etteroppgjør. Vi sender ut etteroppgjør fra 20.
-              oktober. Hvis du får etteroppgjør, får du brev fra oss.{' '}
-            </BodyShort>
-            <Link href="/uforetrygd/selvbetjening/etteroppgjor">Du kan lese mer om etteroppgjøret her.</Link>
-          </VStack>
-        </Box>
-      )}
+      <InntektNesteÅrInfoBoks skalVise={inntektNesteÅrInformasjonIsEnabled && uforetrygdResponse.hasIverksattVedtak} />
+      <EtteroppGjørInfoBoks skalVise={etteroppgjørInformasjonIsEnabled && uforetrygdResponse.hasIverksattVedtak} />
+      <DesemberOmregningInfoBoks skalVise={desemberOmregningIsEnabled && uforetrygdResponse.hasIverksattVedtak} />
+
       {uforetrygdResponse.hasIverksattVedtak && (
         <Vedtaksdetaljer
           dittUforevedtakPromise={uforevedtakPromise}
