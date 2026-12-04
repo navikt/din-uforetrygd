@@ -88,13 +88,8 @@ const DesemberOmregning = async ({ searchParams }: Props) => {
           <BodyShort spacing>
             Systemene våre er laget slik at de automatisk sender ut vedtaksbrev med en gang beregningene er ferdige.
             Systemene er laget slik fordi forvaltningsloven stiller krav til at melding om vedtak skal sendes samtidig
-            som vedtak fattes{' '}
-            <span style={{ whiteSpace: 'nowrap' }}>
-              (
-              <Link href="https://lovdata.no/nav/lov/1967-02-10/kapV/%C2%A724">forvaltningsloven § 24 første ledd</Link>
-              )
-            </span>
-            . Vi har derfor ikke mulighet til å utsette brevutsendelsen.
+            som vedtak fattes (forvaltningsloven § 24 første ledd). Vi har derfor ikke mulighet til å utsette
+            brevutsendelsen.
           </BodyShort>
           <BodyShort spacing>
             Vi starter utsendelsen tidlig på dagen, slik at flest mulig unngår å få varsel fra Nav på kvelden.
