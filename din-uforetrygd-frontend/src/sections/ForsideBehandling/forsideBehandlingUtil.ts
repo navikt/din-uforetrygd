@@ -42,13 +42,13 @@ export interface BeregningRad {
   verdi: string
 }
 
-export function toForsideBehandling(fra: Behandling, visBarnetillegg: boolean, visUforegrad: boolean): ForsideBehandling | null {
+export function toForsideBehandling(fra: Behandling): ForsideBehandling | null {
   if (
-    (fra.type !== BehandlingType.SØKNAD_ENDRING_UFØREGRAD || !visUforegrad) &&
+    fra.type !== BehandlingType.SØKNAD_ENDRING_UFØREGRAD &&
     fra.type !== BehandlingType.SØKNAD_UFØRETRYGD &&
     fra.type !== BehandlingType.SØKNAD_UNG_UFØR &&
     fra.type !== BehandlingType.SØKNAD_YRKESSKADE &&
-    (fra.type !== BehandlingType.SØKNAD_BARNETILLEGG || !visBarnetillegg)
+    fra.type !== BehandlingType.SØKNAD_BARNETILLEGG
   )
     return null
 
