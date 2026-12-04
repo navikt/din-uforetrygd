@@ -36,8 +36,6 @@ const Home: React.FC<Props> = async ({ searchParams }) => {
     initiateResponse,
     harMottattVarsel,
     dineMuligheterIsEnabled,
-    barnetilleggIsEnabled,
-    uforegradIsEnabled,
     etteroppgjørInformasjonIsEnabled,
     inntektNesteÅrInformasjonIsEnabled,
     desemberOmregningIsEnabled,
@@ -45,8 +43,6 @@ const Home: React.FC<Props> = async ({ searchParams }) => {
     initate(pid),
     hentHarMottattVarsel(),
     isEnabled('din-uforetrygd.dine-muligheter'),
-    isEnabled('din-uforetrygd.barnetillegg'),
-    isEnabled('din-uforetrygd.statusUforegrad'),
     isEnabled('din-uforetrygd.etteroppgjor-informasjon'),
     isEnabled('din-uforetrygd.informasjon.inntekt-neste-ar'),
     isEnabled('din-uforetrygd.informasjon.desember-omregning'),
@@ -71,11 +67,7 @@ const Home: React.FC<Props> = async ({ searchParams }) => {
       </Heading>
 
       <ForsideBehandlingKort
-        behandling={
-          uforetrygdResponse.behandling
-            ? toForsideBehandling(uforetrygdResponse.behandling, barnetilleggIsEnabled, uforegradIsEnabled)
-            : null
-        }
+        behandling={uforetrygdResponse.behandling ? toForsideBehandling(uforetrygdResponse.behandling) : null}
         visningskriterier={visningskriterier}
       />
       <InntektSnarveier visningskriterier={visningskriterier} pid={pid} />
