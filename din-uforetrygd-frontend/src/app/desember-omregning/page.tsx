@@ -16,7 +16,7 @@ export const DesemberOmregningInfoBoks = ({ skalVise }: InfoBoksProps) => {
       <Box background="accent-moderate" paddingBlock="space-32" paddingInline="space-24" borderRadius="12">
         <VStack gap="space-8">
           <Heading level="2" size="medium">
-            Lørdag 5. desember sender vi ut rundt 100 000 brev
+            Lørdag 5. desember sender vi ut rundt 80 000 brev
           </Heading>
           <BodyShort>
             Du får brev hvis du:
@@ -54,7 +54,7 @@ const DesemberOmregning = async ({ searchParams }: Props) => {
       <VStack gap="space-24">
         <section>
           <Heading level="2" size="large" spacing>
-            Lørdag 5. desember sender vi ut rundt 100 000 brev
+            Lørdag 5. desember sender vi ut rundt 80 000 brev
           </Heading>
           <BodyShort spacing>
             Du får brev hvis du:
