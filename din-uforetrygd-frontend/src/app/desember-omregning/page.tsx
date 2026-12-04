@@ -81,7 +81,7 @@ const DesemberOmregning = async ({ searchParams }: Props) => {
             eventuelle endringer blir gjort i fagsystemene våre.
           </BodyShort>
           <BodyShort spacing>
-            Lørdag 5. desember skal vi beregne neste års uføretrygd for rundt 100 000 personer. Beregningene må vi gjøre
+            Lørdag 5. desember skal vi beregne neste års uføretrygd for rundt 80 000 personer. Beregningene må vi gjøre
             i saksbehandlingssystemet vårt. For å unngå stans i saksbehandlingen, som ville ført til lengre
             saksbehandlingstider, gjør vi beregningene i helgen.
           </BodyShort>
