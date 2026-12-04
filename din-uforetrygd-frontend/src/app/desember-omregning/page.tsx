@@ -1,8 +1,10 @@
-import { BodyShort, Box, Heading, Link, List, VStack } from '@navikt/ds-react'
+import { BodyShort, Box, Button, Heading, Link, List, VStack } from '@navikt/ds-react'
 import { ListItem } from '@navikt/ds-react/List'
 import { isEnabled } from '@/utils/unleash'
 import { notFound } from 'next/navigation'
 import type React from 'react'
+import { leggTilPidHvisVeileder } from '@/utils/getUrl/getUrl'
+import { env } from '@/env'
 
 interface InfoBoksProps {
   skalVise: boolean
@@ -37,9 +39,15 @@ export const DesemberOmregningInfoBoks = ({ skalVise }: InfoBoksProps) => {
   )
 }
 
-const DesemberOmregning = async () => {
+interface Props {
+  searchParams: Promise<{ pid?: string }>
+}
+
+const DesemberOmregning = async ({ searchParams }: Props) => {
   const skalVise = await isEnabled('din-uforetrygd.informasjon.desember-omregning')
   if (!skalVise) return notFound()
+
+  const { pid } = await searchParams
 
   return (
     <div style={{ marginBottom: '56px' }}>
@@ -105,7 +113,15 @@ const DesemberOmregning = async () => {
             gjøre endringer helt fram til slutten av desember, slik at utbetalingen av uføretrygden blir riktig fra
             januar.
           </BodyShort>
-          <BodyShort>Inntektsplanleggeren er stengt mens vi sender ut brevene. </BodyShort>
+          <Button
+            as="a"
+            href={leggTilPidHvisVeileder(env('LINK_INNTEKTSPLANLEGGER'), pid)}
+            style={{ marginTop: '12px', marginBottom: '24px' }}
+            variant="secondary"
+          >
+            Gå til Inntektsplanleggeren
+          </Button>
+          <BodyShort spacing>Inntektsplanleggeren er stengt mens vi sender ut brevene. </BodyShort>
         </section>
         <section>
           <Heading level="3" size="medium" spacing>
@@ -120,6 +136,21 @@ const DesemberOmregning = async () => {
             Tjenestene for å sende melding til Nav på innloggede sider er oppe i helgen og kan brukes hvis du har
             spørsmål. Meldingene vil bli svart ut fortløpende når kontaktsenteret åpner igjen på mandag.
           </BodyShort>
+        </section>
+        <section>
+          <VStack gap="space-12">
+            <Heading level="3" size="medium" spacing>
+              Se video: Inntektsplanleggeren
+            </Heading>
+            <iframe
+              className="video"
+              title="Inntektsplanleggeren på 1-2-3"
+              src="https://play2.qbrick.com/qplayer/index.html?accountId=763558&mediaId=9bd4d650-a724-45ea-bd41-0d0f1fe20adf&configId=Enterprise"
+              allowFullScreen={true}
+            />
+          </VStack>
+          {/* @ts-expect-error ikke typet */}
+          <skyra-survey slug="arbeids-og-velferdsetaten-nav/inntektsplanleggeren-video"></skyra-survey>
         </section>
       </VStack>
     </div>
