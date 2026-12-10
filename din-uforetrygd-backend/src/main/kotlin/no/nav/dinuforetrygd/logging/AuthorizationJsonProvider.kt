@@ -16,16 +16,10 @@ class AuthorizationJsonProvider : AbstractJsonProvider<IAccessEvent>() {
                     jwt.jwtClaimsSet.getStringClaim("NAVident")?.let { navIdent ->
                         generator.writeStringProperty(NAV_IDENT, navIdent)
                     }
-                    jwt.jwtClaimsSet.getStringClaim("pid")?.let { pid ->
-                        generator.writeStringProperty(LOGGED_IN_PID, Masker.maskPid(pid))
-                    }
                 } catch (e: Exception) {
                     //Trenger ingen videre håndtering
                 }
             }
-        }
-        event.request.cookies?.firstOrNull { cookie -> cookie.name.equals("nav-obo") }?.let { cookie ->
-            generator.writeStringProperty(OBO_PID, Masker.maskPid(cookie.value))
         }
     }
 }
