@@ -53,7 +53,7 @@ spec:
       - name: "ufore_alerts"
         matchType: "="
         value: "slack"
-    groupInterval: 10s
+    groupInterval: 5m
     groupWait: 1m
     receiver: ufore-alerts-receiver
     repeatInterval: 12h
