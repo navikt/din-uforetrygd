@@ -5,7 +5,8 @@ const localFlags = {
   'din.uforetrygd.forside.snarvei.regelverksendringer2026': true,
   'din-uforetrygd.etteroppgjor-informasjon': false,
   'din-uforetrygd.informasjon.inntekt-neste-ar': false,
-  'din-uforetrygd.informasjon.desember-omregning': true,
+  'din-uforetrygd.informasjon.desember-omregning': false,
+  'din-uforetrygd.informasjon.skatteetaten-brev': true,
 }
 
 const features = Object.entries(localFlags).map(([name, enabled]) => ({
