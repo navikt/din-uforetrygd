@@ -16,6 +16,7 @@ const PATHS: Record<string, { tittel: string; url: string }> = {
   'dine-muligheter': { tittel: 'Dine muligheter', url: '/uforetrygd/selvbetjening/dine-muligheter' },
   'snakk-med-oss': { tittel: 'Snakk med oss', url: '/uforetrygd/selvbetjening/dine-muligheter/snakk-med-oss' },
   'desember-omregning': { tittel: 'Beregning for 2027', url: '/uforetrygd/selvbetjening/desember-omregning' },
+  informasjon: { tittel: 'Informasjon', url: '/uforetrygd/selvbetjening/informasjon' },
 }
 
 const MIN_SIDE = { tittel: 'Min side', url: '/minside' }

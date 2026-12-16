@@ -23,6 +23,7 @@ import { MinIdDokumentModal } from '@/components/MidIdDokumentModal/MinIdDokumen
 import { EtteroppGjørInfoBoks } from '@/app/etteroppgjor/page'
 import { InntektNesteÅrInfoBoks } from '@/app/inntekt-neste-ar/page'
 import { DesemberOmregningInfoBoks } from '@/app/desember-omregning/page'
+import { SkatteetatenBrevInfoboks } from '@/app/informasjon/page'
 
 interface Props {
   searchParams: Promise<{ pid?: string }>
@@ -39,6 +40,7 @@ const Home: React.FC<Props> = async ({ searchParams }) => {
     etteroppgjørInformasjonIsEnabled,
     inntektNesteÅrInformasjonIsEnabled,
     desemberOmregningIsEnabled,
+    skatteetatenBrevIsEnabled,
   ] = await Promise.all([
     initate(pid),
     hentHarMottattVarsel(),
@@ -46,6 +48,7 @@ const Home: React.FC<Props> = async ({ searchParams }) => {
     isEnabled('din-uforetrygd.etteroppgjor-informasjon'),
     isEnabled('din-uforetrygd.informasjon.inntekt-neste-ar'),
     isEnabled('din-uforetrygd.informasjon.desember-omregning'),
+    isEnabled('din-uforetrygd.informasjon.skatteetaten-brev'),
   ])
 
   if (initiateResponse.backendError) {
@@ -74,6 +77,7 @@ const Home: React.FC<Props> = async ({ searchParams }) => {
       <InntektNesteÅrInfoBoks skalVise={inntektNesteÅrInformasjonIsEnabled && uforetrygdResponse.hasIverksattVedtak} />
       <EtteroppGjørInfoBoks skalVise={etteroppgjørInformasjonIsEnabled && uforetrygdResponse.hasIverksattVedtak} />
       <DesemberOmregningInfoBoks skalVise={desemberOmregningIsEnabled && uforetrygdResponse.hasIverksattVedtak} />
+      <SkatteetatenBrevInfoboks skalVise={skatteetatenBrevIsEnabled && uforetrygdResponse.hasIverksattVedtak} />
 
       {uforetrygdResponse.hasIverksattVedtak && (
         <Vedtaksdetaljer
