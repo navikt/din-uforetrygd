@@ -56,7 +56,7 @@
     "concurrently": "^10.1.0",
     "cors": "^2.8.6",
     "playwright": "^1.66.0",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
